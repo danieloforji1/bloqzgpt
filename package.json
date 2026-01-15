@@ -1,0 +1,51 @@
+{
+  "name": "bloqzgpt",
+  "version": "1.0.0",
+  "description": "Bloqz ChatGPT App - MCP server and widgets",
+  "type": "module",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "build": "npm run build:server && npm run build:widgets && npm run copy:images",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:widgets": "vite build",
+    "copy:images": "mkdir -p assets/images/networks && (cp ../bloqzweb/public/bloqz_logo.png assets/images/ 2>/dev/null || echo 'Logo copy skipped') && (cp ../bloqzweb/public/networks/*.png assets/images/networks/ 2>/dev/null || echo 'Network logos copy skipped')",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:widgets\"",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:widgets": "vite",
+    "start": "node dist/server/index.js",
+    "serve": "vite preview --port 4444"
+  },
+  "keywords": [
+    "mcp",
+    "chatgpt",
+    "apps-sdk",
+    "bloqz",
+    "crypto",
+    "wallet"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "@privy-io/react-auth": "^3.10.1",
+    "@transak/ui-js-sdk": "^1.0.0",
+    "axios": "^1.7.7",
+    "dotenv": "^16.6.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "redis": "^4.7.0",
+    "viem": "^2.21.45",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vercel/node": "^3.0.7",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.6"
+  }
+}

@@ -1,0 +1,61 @@
+# Dependencies (will be installed in container)
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs - KEEP THESE (built locally before Docker build)
+# dist
+# assets
+.next
+out
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE and editor files
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation (not needed in container)
+README.md
+DEPLOYMENT.md
+TESTING.md
+*.md
+
+# Deployment configs (not needed)
+.vercel
+vercel.json
+api/
+
+# Logs
+*.log
+logs
+
+# Test files
+**/__tests__/**
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+coverage
+
+# Misc
+.cache
+.temp
+temp
+

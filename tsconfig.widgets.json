@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "outDir": "./assets",
+    "rootDir": "./src/widgets"
+  },
+  "include": ["src/widgets/**/*"],
+  "exclude": ["node_modules", "dist", "src/server"]
+}
+

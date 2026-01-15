@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "outDir": "./dist/server",
+    "rootDir": "./src/server"
+  },
+  "include": ["src/server/**/*"],
+  "exclude": ["node_modules", "dist", "src/widgets"]
+}
+
